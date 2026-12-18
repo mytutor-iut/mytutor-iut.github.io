@@ -1100,7 +1100,7 @@ var TAB = {
         return __awaiter(this, void 0, void 0, function () { var m, f; return __generator(this, function (_a) {
             m = S.cfg.matieres;
             f = "<div class=\"grid g2 mb16\"><div class=\"card flat\"><div class=\"b\">R\u00E9server un cr\u00E9neau</div><div class=\"sm mu mt8\">Choisis la mati\u00E8re, regarde le profil et les statistiques du tutorant, puis r\u00E9serve un de ses cr\u00E9neaux libres. La s\u00E9ance est r\u00E9serv\u00E9e tout de suite.</div><button class=\"btn sm mt8\" data-act=\"focusfm\">R\u00E9server un cr\u00E9neau</button></div><div class=\"card flat\"><div class=\"b\">Proposer mes disponibilit\u00E9s</div><div class=\"sm mu mt8\">Aucun cr\u00E9neau ne convient ? Publie un SOS : un tutorant te propose un horaire et vous pouvez en discuter.</div><button class=\"btn sm mt8\" data-act=\"hub\" data-v=\"sos\">Proposer mes disponibilit\u00E9s</button></div></div><div class=\"card\"><div class=\"grid matgrid\"><div><label class=\"f\" for=\"fm\">Mati\u00E8re</label><select id=\"fm\"><option value=\"\">Choisir\u2026</option>".concat(opts(m, ST.mat), "</select></div><div><label class=\"f\">Jours souhait\u00E9s <span class=\"mu\" style=\"font-weight:400\">(facultatif)</span></label><div class=\"row w g8\">").concat(S.cfg.jours.map(function (j) { return "<button class=\"chip".concat(ST.jours.includes(j) ? " on" : "", "\" data-act=\"jour\" data-j=\"").concat(j, "\" aria-pressed=\"").concat(ST.jours.includes(j), "\">").concat(j, "</button>"); }).join(""), "</div><div class=\"row w g8 mt8\"><button class=\"btn ghost sm\" data-act=\"matdates\">").concat(ic("cal")).concat((ST.dates || []).length ? "Modifier les dates" : "Choisir des dates précises", "</button>").concat(datesChips(), "</div>").concat((ST.dates || []).length ? "<div class=\"xs mu mt8\">Dates pr\u00E9cises choisies : seuls les cr\u00E9neaux de ces jours sont propos\u00E9s.</div>" : "", "</div><button class=\"btn\" data-act=\"chercher\">").concat(ic("search"), "Rechercher</button></div></div><div id=\"rec\" class=\"mt16\">").concat(recHTML(), "</div>");
-            $("#tabbody") && ($("#tabbody").innerHTML = f);
+            rv === S.rv && $("#tabbody") && ($("#tabbody").innerHTML = f);
             return [2];
         }); });
     },
@@ -1125,7 +1125,7 @@ var TAB = {
                         mes = "<div class=\"card\"><div class=\"row\"><div class=\"sp\"><h3>Mes demandes</h3><div class=\"sub\">Une demande reste ouverte 14 jours.</div></div><button class=\"btn sm\" data-act=\"sosnew\">".concat(ic("plus"), "Nouvelle demande</button></div>").concat(r.mes.length ? r.mes.map(function (s) { return sosMine(s); }).join("") : empty("sos", "Aucune demande en cours", "Aucun créneau ne te convient ? Publie une demande."), "</div>");
                         pr = tut && (r.propositions || []).length ? "<div class=\"card mt16\"><h3>Mes propositions</h3><div class=\"sub\">Les horaires que tu as propos\u00E9s et les r\u00E9ponses des tutor\u00E9s.</div>".concat(r.propositions.map(function (s) { return sosProp(s); }).join(""), "</div>") : "";
                         ou = tut ? "<div class=\"card mt16\"><h3>Demandes ouvertes dans mes mati\u00E8res</h3><div class=\"sub\">Propose un de tes cr\u00E9neaux libres, avec un mot si l\u2019horaire s\u2019\u00E9carte de ce qui est demand\u00E9 : le tutor\u00E9 accepte, refuse ou propose un autre horaire.</div>".concat(r.ouvertes.length ? r.ouvertes.map(function (s) { return "<div class=\"li\" style=\"flex-wrap:wrap\"><div class=\"avatar\">".concat(esc(ini(s.tutore, "")), "</div><div class=\"sp\"><div class=\"b\">").concat(esc(s.matiere), " <span class=\"pill\">").concat(esc(s.annee), "</span></div><div class=\"sm mu\">").concat(esc(s.tutore), " : ").concat(esc(s.message)).concat(s.dates && s.dates.length ? " · dates : " + s.dates.map(function (j) { return esc(dlong(j)) + " " + calTag(j); }).join(", ") + (/ · /.test(s.dispo || "") ? " · " + esc(s.dispo.split(" · ").slice(1).join(" · ")) : "") : (s.dispo ? " · dispo : " + esc(s.dispo) : ""), "</div></div><button class=\"btn sm\" data-act=\"sosprop\" data-id=\"").concat(esc(s.id), "\">Proposer un cr\u00E9neau</button></div>"); }).join("") : empty("inbox", "Aucune demande ouverte dans tes matières"), "</div>") : "";
-                        $("#tabbody") && ($("#tabbody").innerHTML = how + mes + pr + ou);
+                        rv === S.rv && $("#tabbody") && ($("#tabbody").innerHTML = how + mes + pr + ou);
                         return [2];
                 }
             });
@@ -1144,7 +1144,7 @@ var TAB = {
                         S.d.grp = r.list;
                         tut = S.me.role == "tutorant";
                         card = function (g) { var pc = Math.round(100 * g.inscrits / g.capacite); return "<div class=\"card\"><div class=\"row\"><span class=\"pill navy\">".concat(esc(g.matiere), "</span><span class=\"sp\"></span>").concat(g.statut == "complet" ? '<span class="pill ok">Complet</span>' : g.statut == "annulé" ? '<span class="pill bad">Annulé</span>' : g.statut == "réalisé" ? '<span class="pill ok">Réalisé</span>' : "", "</div><h4 class=\"mt8\">").concat(esc(g.chapitre), "</h4><div class=\"sm mu\">").concat(esc(dlong(g.jour, g.code)), " ").concat(calTag(g.jour), " \u00B7 anim\u00E9 par ").concat(esc(g.tutorant), "</div>").concat(SAL() || g.salle ? "<div class=\"sm mt8 ".concat(g.salle ? "b" : "mu", "\">").concat(ic("home"), " <span style=\"vertical-align:3px\">").concat(g.salle ? esc(g.salle) : "Salle à venir", "</span></div>") : "", "<div class=\"mt16\"><div class=\"row xs mu\"><span class=\"sp\">").concat(g.inscrits, " / ").concat(g.capacite, " inscrits</span><span>minimum ").concat(g.minimum, "</span></div><div class=\"bar mt8\"><i style=\"width:").concat(pc, "%\"></i></div></div>").concat(g.proprietaire && g.membres.length ? "<div class=\"xs mu mt8\">".concat(g.membres.map(esc).join(" · "), "</div>") : "", "<div class=\"row w g8 mt16\">").concat(g.proprietaire ? "".concat(["ouvert", "complet"].includes(g.statut) ? "<button class=\"btn sm\" data-act=\"gconf\" data-id=\"".concat(esc(g.id), "\">Confirmer qu\u2019il a eu lieu</button><button class=\"btn danger sm\" data-act=\"gann\" data-id=\"").concat(esc(g.id), "\">Annuler</button>") : "") : g.membre ? "<button class=\"btn ghost sm\" data-act=\"gquit\" data-id=\"".concat(esc(g.id), "\">Me d\u00E9sinscrire</button>") : ["ouvert"].includes(g.statut) ? "<button class=\"btn sm\" data-act=\"gjoin\" data-id=\"".concat(esc(g.id), "\">Rejoindre</button>") : "", "</div></div>"); };
-                        $("#tabbody") && ($("#tabbody").innerHTML = "<div class=\"row mb16\"><p class=\"sm mu sp\" style=\"margin:0\">Un groupe r\u00E9unit 3 \u00E0 6 \u00E9tudiants autour d\u2019un chapitre. Il n\u2019a lieu que si 3 personnes au moins sont inscrites.</p>".concat(tut ? "<button class=\"btn sm\" data-act=\"gnew\">".concat(ic("plus"), "Cr\u00E9er un groupe</button>") : "", "</div>").concat(r.list.length ? "<div class=\"grid g3\">".concat(r.list.map(card).join(""), "</div>") : "<div class=\"card\">".concat(empty("users", "Aucun groupe pour le moment", tut ? "Crée le premier : choisis un chapitre et un créneau." : "Les tutorants publient ici leurs séances collectives."), "</div>")));
+                        rv === S.rv && $("#tabbody") && ($("#tabbody").innerHTML = "<div class=\"row mb16\"><p class=\"sm mu sp\" style=\"margin:0\">Un groupe r\u00E9unit 3 \u00E0 6 \u00E9tudiants autour d\u2019un chapitre. Il n\u2019a lieu que si 3 personnes au moins sont inscrites.</p>".concat(tut ? "<button class=\"btn sm\" data-act=\"gnew\">".concat(ic("plus"), "Cr\u00E9er un groupe</button>") : "", "</div>").concat(r.list.length ? "<div class=\"grid g3\">".concat(r.list.map(card).join(""), "</div>") : "<div class=\"card\">".concat(empty("users", "Aucun groupe pour le moment", tut ? "Crée le premier : choisis un chapitre et un créneau." : "Les tutorants publient ici leurs séances collectives."), "</div>")));
                         return [2];
                 }
             });
@@ -1159,7 +1159,7 @@ var TAB = {
                     if (!r.ok)
                         return [2];
                     S.d.res = r.list;
-                    $("#tabbody") && ($("#tabbody").innerHTML = resHTML());
+                    rv === S.rv && $("#tabbody") && ($("#tabbody").innerHTML = resHTML());
                     return [2];
             }
         }); });
@@ -2530,10 +2530,11 @@ function cxBadge() { var a = Math.max(0, CX.n - CX.cc), e = $("#b-connect"); if 
 } }
 function cxOpen(id) {
     return __awaiter(this, void 0, void 0, function () {
-        var r, c, d, el, t;
+        var md, r, c, d, el, t;
         return __generator(this, function (_a) {
             switch (_a.label) {
                 case 0:
+                    md = CX.mode;
                     CX.cur = id;
                     CX.msgs = [];
                     CX.last = "";
@@ -2546,7 +2547,7 @@ function cxOpen(id) {
                         toast(r.error, 1);
                         return [2];
                     }
-                    if (CX.cur !== id)
+                    if (CX.cur !== id || CX.mode !== md)
                         return [2];
                     CX.msgs = r.messages;
                     CX.parts = r.conv.participants;
@@ -2586,11 +2587,11 @@ var VC = function (rv) { return __awaiter(void 0, void 0, void 0, function () {
                 _a.sent();
                 if (rv !== S.rv)
                     return [2];
-                if (CX.want && cvById(CX.want))
+                if (CX.want && cvById(CX.want) && cvById(CX.want).type !== "courrier")
                     CX.cur = CX.want;
                 CX.want = "";
-                if (!CX.cur || !cvById(CX.cur)) {
-                    f = CX.list.filter(function (c) { return !c.archive; })[0];
+                if (!CX.cur || !cvById(CX.cur) || cvById(CX.cur).type === "courrier") {
+                    f = CX.list.filter(function (c) { return c.type !== "courrier" && !c.archive; })[0];
                     CX.cur = f ? f.id : "";
                 }
                 cxPaint();
