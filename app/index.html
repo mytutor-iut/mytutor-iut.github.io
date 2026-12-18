@@ -800,33 +800,6 @@ function initPad() {
     c.clear = function () { x.clearRect(0, 0, c.width, c.height); any = 0; G.sig = ""; };
 }
 var dossier = function () { return ({ prenom: G.prenom, nom: G.nom, annee: G.annee, role: G.role, email: G.email, consent: true, charte: { version: S.cfg.charte, signature: G.sig }, mailTicket: G.ticket, mailCode: v("vc") }); };
-function welcome(done) {
-    var reduit = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var w = document.createElement("div");
-    w.className = "welcome" + (reduit ? " calm" : "");
-    w.setAttribute("role", "dialog");
-    w.setAttribute("aria-label", "Bienvenue sur MyTutor");
-    var T0 = 4.3, PAS = .05;
-    var n = 0;
-    var W = function (t) { return t.split(" ").map(function (x) { return "<i style=\"--w:".concat((T0 + (n++) * PAS).toFixed(2), "s\">").concat(mt(x), "</i>"); }).join(" "); };
-    var L = [["salut", "Chers camarades,"], ["", "Apprendre ensemble. Progresser ensemble. Réussir ensemble. Découvrez une nouvelle manière d’apprendre, de partager vos connaissances et de construire votre réussite universitaire."], ["", "MyTutor vous accompagne tout au long de votre parcours en facilitant l’entraide entre étudiants, l’accès au tutorat et le partage de ressources pédagogiques."], ["", "Que vous souhaitiez approfondir vos connaissances, préparer vos examens ou transmettre votre savoir, votre place est ici."], ["", "Votre réussite commence par le partage. Une plateforme pensée par les étudiants, pour les étudiants."], ["clo", "Avec toute ma confiance,"]];
-    var corps = L.map(function (s) { return "<p class=\"st ".concat(s[0], "\">").concat(W(s[1]), "</p>"); }).join("");
-    var ts = (T0 + n * PAS + .3).toFixed(2);
-    var SIG = '<img class="sigimg" src="' + SIGNATURE + '" alt="Signature">';
-    w.innerHTML = "<i class=\"wv w1\"></i><i class=\"wv w2\"></i><div class=\"wc\">".concat(mkLogo(), "<div class=\"wtx\"><article class=\"lettre\" style=\"--ts:").concat(ts, "s\"><h1>Bienvenue sur ").concat(mt("MyTutor"), "</h1>").concat(corps, "<div class=\"sg\">").concat(SIG, "<div class=\"rl\">Pr\u00E9sent\u00E9 par le projet tutor\u00E9</div><div class=\"ie\">Projet \u00E9tudiant ind\u00E9pendant \u00B7 BUT Mesures physiques</div></div></article><button class=\"wgo\" type=\"button\" style=\"animation-delay:").concat((T0 + n * PAS + 3.6).toFixed(2), "s\">Commencer</button></div></div>");
-    document.body.appendChild(w);
-    var fini = 0;
-    var end = function () { if (fini)
-        return; fini = 1; document.removeEventListener("keydown", kd); clearTimeout(sc); w.classList.add("out"); done(); setTimeout(function () { return w.remove(); }, 900); };
-    var kd = function (e) { if (e.key === "Enter" || e.key === "Escape")
-        end(); };
-    document.addEventListener("keydown", kd);
-    w.onclick = end;
-    var sc = setTimeout(function () { try {
-        w.scrollTo({ top: w.scrollHeight, behavior: "smooth" });
-    }
-    catch (e) { } }, (T0 + n * PAS + .6) * 1000);
-}
 var NAVS = [["accueil", "home", "Tableau de bord"], ["trouver", "search", "Trouver un tutorant"], ["questions", "heart", "Questions & entraide"], ["seances", "cal", "Mes séances"], ["connect", "msg", "Messages"], ["courrier", "mail", "Courrier"]];
 var NAVU = [["parrainage", "cap", "Parrainage"], ["mercis", "star", "Mur des mercis"], ["compte", "user", "Mon compte"]], NAVSU = [["suivi", "check", "Mon suivi"]];
 var NAVT = [["profil", "pen", "Mon profil tutorant"], ["engagement", "award", "Mon engagement"]];
@@ -1252,8 +1225,7 @@ H.code = function (b) { return __awaiter(void 0, void 0, void 0, function () { v
                                 gate("connexion");
                                 return [2];
                             }
-                            welcome(function () { });
-                            setTimeout(function () { return gate("inscription"); }, 700);
+                            gate("inscription");
                             return [2];
                     }
                 }); }); })];
