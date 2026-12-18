@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Page introuvable – MyTutor</title><link rel="icon" type="image/svg+xml" href="/favicon.svg"><style>
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Page introuvable – MyTutor</title><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet"><style>
 :root{--navy:#1F4B7A;--navy2:#163A5F;--gold:#8FB4DA;--ink:#1E2F42;--mut:#5F6F82;--bg:#F5F8FC;--line:#D5DEEA;--soft:#E7EEF7}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}
 body{margin:0;font:18px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
@@ -36,4 +36,43 @@ main.pg{padding:44px 22px 64px;max-width:760px;margin:0 auto}main.pg h1{font-siz
 .toc a{transition:color .15s}.toc a.on{color:var(--navy);font-weight:700}
 ::selection{background:var(--navy);color:#fff}
 @media(prefers-reduced-motion:reduce){.toc a{transition:none}}
+
+/* mise en page de la vitrine : bandes plates, images du produit, aucune ombre ni dégradé */
+:root{--serif:"Cormorant Garamond","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--sans:Manrope,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+body{font-family:var(--sans);font-size:17px;line-height:1.65}
+h1,h2,h3,.brand,summary,dl.ft dt,ol.st b,.toc b{font-family:var(--serif)}
+.wrap{max-width:1120px}
+.hero{background:var(--soft);border-bottom:1px solid var(--line)}
+.hero-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:56px;align-items:center;padding-top:64px;padding-bottom:84px}
+.hero h1{font-size:clamp(40px,5.2vw,64px);line-height:1.04;font-weight:600;letter-spacing:-.01em;margin:0 0 22px}
+.hero .lead{font-size:19px;max-width:30em;margin:0 0 28px}
+.hero .go{margin:0 0 18px}
+.btn.big{padding:13px 26px;font-size:17px;border-radius:8px}
+.fine{margin:0;font-size:14.5px;color:var(--mut)}
+.hero-v{position:relative}
+.shot{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:10px}
+.shot-m{position:absolute;right:-14px;bottom:-56px;width:26%;border-radius:18px;border-color:#B9C8DB}
+.cap{margin:10px 0 0;font-size:13.5px;color:var(--mut)}
+.band{padding:76px 0}
+.band.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.band.soft{background:var(--soft);border-top:1px solid var(--line)}
+.band h2{font-size:clamp(30px,3.6vw,42px);line-height:1.1;font-weight:600;margin:0 0 12px}
+.sec-lead{margin:0 0 40px;color:#3F5873;max-width:36em}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;list-style:none;padding:0;margin:0}
+.steps li{display:flex;flex-direction:column;gap:14px}
+.steps .shot{aspect-ratio:3/2;object-fit:cover;object-position:top left}
+.steps .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;font:700 15px var(--sans)}
+.steps b{display:block;font:600 24px/1.15 var(--serif);color:var(--navy);margin:6px 0 4px}
+.steps span.t{color:#3F5873;font-size:16.5px}
+.band dl.ft{display:grid;grid-template-columns:1fr 1fr;column-gap:56px;margin:0}
+.band dl.ft div{padding:18px 0}
+.band dl.ft div:nth-last-child(-n+2){border-bottom:1px solid var(--line)}
+.band dl.ft div:last-child{border-bottom:1px solid var(--line)}
+.band dl.ft dt{font:600 23px/1.2 var(--serif);margin:0 0 4px}
+.faq{max-width:760px}
+.faq summary{font:600 22px/1.25 var(--serif);padding:16px 34px 16px 0}
+.faq details p{font-size:16.5px}
+.about{max-width:42em}
+@media(max-width:900px){.hero-in{grid-template-columns:1fr;gap:34px;padding-top:44px;padding-bottom:64px}.shot-m{right:8px;bottom:-40px;width:24%}.steps{grid-template-columns:1fr;gap:38px}.steps .shot{aspect-ratio:auto;max-width:560px}.band{padding:56px 0}.band dl.ft{grid-template-columns:1fr}.band dl.ft div:nth-last-child(2){border-bottom:0}}
+@media(max-width:560px){.hero-v .shot-d{display:none}.hero-v .shot-m{position:static;width:min(260px,70%);margin:0 auto;display:block}.hero-v .cap{text-align:center}.hero-in{padding-bottom:48px}}
 </style></head><body><header class="top"><div class="wrap"><a class="brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true" width="26" height="26" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4L2 9l10 5 10-5z"/><path d="M6 11.6V16c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.4"/><path d="M22 9v6"/></svg><span>My<b>Tutor</b></span></a><nav class="tn"><a href="/#fonctionnement">Comment ça marche</a><a href="/#questions">Questions</a><a class="btn" href="/app/">Ouvrir MyTutor</a></nav></div></header><main class="pg"><h1>Page introuvable</h1><p>Cette page n’existe pas ou a changé d’adresse.</p><p><a class="btn" href="/">Retour à l’accueil</a> &nbsp; <a href="/app/">Ouvrir MyTutor</a></p></main><footer><div class="wrap"><div>MyTutor · Projet étudiant indépendant · non affilié à l’université<br>Développé par Hamza El Kasri · © 2026 les quatre auteurs du projet</div><div><a href="/">Accueil</a> · <a href="/confidentialite.html">Confidentialité</a> · <a href="/mentions-legales.html">Mentions légales</a></div></div></footer><script>(function(){var d=document.documentElement;var secs=document.querySelectorAll('.page section[id]'),links=document.querySelectorAll('.toc a');if(secs.length&&links.length){var s=new IntersectionObserver(function(t){t.forEach(function(x){if(x.isIntersecting){for(var k=0;k<links.length;k++)links[k].className=links[k].getAttribute('href')==='#'+x.target.id?'on':''}})},{rootMargin:'-20% 0px -65% 0px'});for(var q=0;q<secs.length;q++)s.observe(secs[q])}})()</script></body></html>

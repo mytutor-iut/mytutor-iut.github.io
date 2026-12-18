@@ -326,8 +326,8 @@ button:hover,.btn:hover,.card:hover{transform:none}
 .pl-hero h1 em,.ul{background:none;text-decoration:underline;text-decoration-color:#8FB4DA;text-decoration-thickness:4px;text-underline-offset:5px}
 /* mur des mercis, QR des salles : à plat, sans ombre ni dégradé */
 .mur{columns:2 280px;column-gap:16px}
-.merci{break-inside:avoid;margin:0 0 16px;padding:16px 18px;background:#fff;border:1px solid var(--line);border-left:3px solid var(--gold)}
-.merci.moi{border-left-color:var(--navy)}
+.merci{break-inside:avoid;margin:0 0 16px;padding:16px 18px;background:#fff;border:1px solid var(--line);}
+.merci.moi{background:#F3F7FC;border-color:var(--navy3)}
 .merci blockquote{margin:0 0 10px;font-family:var(--serif);font-size:17px;line-height:1.45;color:var(--ink)}
 .merci figcaption{font-size:12.5px;color:var(--mu)}
 .merci figcaption .lnk{margin-left:8px;color:var(--mu);font-size:12px}
@@ -352,8 +352,8 @@ button:hover,.btn:hover,.card:hover{transform:none}
 .brand small{font-size:12px}.nav .sec{font-size:12.5px}table.t th{font-size:13px}.slotday{font-size:13px}.tk-l{font-size:12.5px}
 /* mur des mercis, QR des salles : à plat, sans ombre ni dégradé */
 .mur{columns:2 280px;column-gap:16px}
-.merci{break-inside:avoid;margin:0 0 16px;padding:16px 18px;background:#fff;border:1px solid var(--line);border-left:3px solid var(--gold)}
-.merci.moi{border-left-color:var(--navy)}
+.merci{break-inside:avoid;margin:0 0 16px;padding:16px 18px;background:#fff;border:1px solid var(--line)}
+.merci.moi{background:#F3F7FC;border-color:var(--navy3)}
 .merci blockquote{margin:0 0 10px;font-family:var(--serif);font-size:17px;line-height:1.45;color:var(--ink)}
 .merci figcaption{font-size:12.5px;color:var(--mu)}
 .merci figcaption .lnk{margin-left:8px;color:var(--mu);font-size:12px}
@@ -365,18 +365,29 @@ button:hover,.btn:hover,.card:hover{transform:none}
 .qrk{font:600 14px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;margin-top:8px;color:var(--navy)}
 @media print{.qrsheet{grid-template-columns:1fr 1fr;gap:10mm}.qrc{border:1px solid #999;padding:10mm}.qrc svg{max-width:62mm}.qrt{font-size:20pt}.qrh{font-size:11pt}.head p{display:none}}
 
-/* mouvement : une entrée douce, une seule fois par écran ; rien ne bouge si l'appareil demande moins d'animation */
-@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.page.enter>*{animation:rise .34s cubic-bezier(.2,.7,.2,1) both}
-.page.enter>*:nth-child(2){animation-delay:.05s}.page.enter>*:nth-child(3){animation-delay:.1s}.page.enter>*:nth-child(4){animation-delay:.15s}.page.enter>*:nth-child(n+5){animation-delay:.2s}
-.page.enter .li{animation:rise .3s cubic-bezier(.2,.7,.2,1) both}
-.page.enter .li:nth-child(2){animation-delay:.06s}.page.enter .li:nth-child(3){animation-delay:.1s}.page.enter .li:nth-child(4){animation-delay:.14s}.page.enter .li:nth-child(n+5){animation-delay:.18s}
 .nav button{transition:background-color .15s,color .15s}
 .btn{transition:background-color .15s,border-color .15s,color .15s}
 ::selection{background:var(--navy);color:#fff}
 .num,.kpi .v,.badge{font-variant-numeric:tabular-nums}
 .card{transition:border-color .15s}
 .pl-hero h1 em,.ul{text-decoration:none!important;font-style:normal!important}
+
+/* finition : à plat, lisible, sans doublon */
+.app,.app.app{background:none}
+.top{background:var(--paper);backdrop-filter:none;-webkit-backdrop-filter:none}
+@media(min-width:901px){.app:has(.page>.head) .top #ttl{visibility:hidden}}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);padding:0;margin-top:16px}
+.kpis .kpi{padding:16px 20px;border-left:1px solid var(--line)}
+.kpis .kpi:first-child{border-left:0}
+.kpis .kpi .v{margin-top:0}
+.short{margin-top:16px;padding:6px 20px}
+.short button{display:grid;grid-template-columns:minmax(150px,220px) 1fr;gap:6px 16px;align-items:baseline;width:100%;text-align:left;padding:13px 0;border-top:1px solid var(--line);background:none;border-left:0;border-right:0;border-bottom:0;cursor:pointer;font:inherit;color:inherit}
+.short button:first-child{border-top:0}
+.short button b{font-family:var(--serif);font-size:17px;color:var(--navy)}
+.short button span{font-size:13.5px;color:var(--mu)}
+.short button:hover b{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:900px){.kpis{grid-template-columns:1fr 1fr}.kpis .kpi:nth-child(odd){border-left:0}.kpis .kpi:nth-child(n+3){border-top:1px solid var(--line)}.short button{grid-template-columns:1fr}.top h2{font-size:18px;white-space:nowrap}}
+@media(max-width:480px){#gs{display:none}}
 </style></head><body><div id="root"><div id="chg" style="font:16px/1.5 Georgia,serif;color:#2E4A3C;text-align:center;padding:60px 20px">MyTutor<br><span style="font:13px sans-serif;color:#66746B">Chargement…</span></div></div><noscript>MyTutor demande JavaScript.</noscript><script>(function(){function show(m){var r=document.getElementById("root");if(!r)return;var d=document.getElementById("chg")||r.appendChild(document.createElement("div"));d.id="chg";d.style.cssText="font:14px/1.5 sans-serif;color:#B3422F;padding:30px 20px;max-width:640px;margin:auto";d.textContent="MyTutor n'a pas pu démarrer : "+m+" (Recharge la page avec Ctrl+Maj+R ou Cmd+Maj+R. Si le message revient, envoie-le au développeur.)"}
 window.addEventListener("error",function(e){if(document.getElementById("chg"))show((e.message||"erreur")+(e.lineno?" ligne "+e.lineno:""))});
 window.addEventListener("unhandledrejection",function(e){if(document.getElementById("chg"))show(String(e.reason&&e.reason.message||e.reason))});
@@ -957,10 +968,10 @@ var VS = {
                         p = tb.prochaines[0], h = tb.historique, tut = S.me.role == "tutorant";
                         hero = "<section class=\"card\" style=\"background:var(--navy2);border:0;color:#fff;padding:28px 30px;position:relative;overflow:hidden\"><div class=\"eyebrow\" style=\"color:var(--gold)\">".concat(esc(dlong(new Date().toISOString().slice(0, 10))), "</div><h1 style=\"color:#fff;margin:6px 0 6px\">Bonjour ").concat(esc(S.me.prenom), "</h1><p style=\"color:#C9D8EA;max-width:34em;margin:0 0 18px\">").concat(p ? "Ta prochaine s\u00E9ance : <b style=\"color:#fff\">".concat(esc(p.matiere), "</b>, ").concat(esc(dlong(p.jour, p.code)), ", avec ").concat(esc(p.avec), ".") : tut ? "Aucune séance à venir. Pense à compléter tes disponibilités pour être trouvé." : "Aucune séance à venir. Dis-nous ce que tu veux travailler, on te propose un tutorant.", "</p><div class=\"row w\"><button class=\"btn gold\" data-act=\"go\" data-v=\"trouver\">").concat(ic("search"), "Trouver un tutorant</button>").concat(tut ? "<button class=\"btn\" style=\"background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25)\" data-act=\"go\" data-v=\"profil\">Mes disponibilit\u00E9s</button>" : "<button class=\"btn\" style=\"background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25)\" data-act=\"sosnew\">Publier un SOS</button>", "</div></section>");
                         kp = [[tb.historique.a_venir, "Séances à venir", "cal"], [h.realisees, "Séances réalisées", "check"], tut ? [h.heures, "Heures données", "clock"] : [tb.nbAConfirmer || 0, "Séances à confirmer", "check"], tut && en && en.ok ? [en.stats.nbAvis, "Avis reçus", "star"] : [tb.sos.length, "Demandes SOS en cours", "sos"]];
-                        kpi = "<div class=\"grid g4 mt16\">".concat(kp.map(function (k) { return "<div class=\"card kpi\"><div class=\"row\" style=\"color:var(--gold2)\">".concat(ic(k[2]), "</div><div class=\"v num mt8\">").concat(k[0], "</div><div class=\"l\">").concat(k[1], "</div></div>"); }).join(""), "</div>");
+                        kpi = "<div class=\"card kpis\">".concat(kp.map(function (k) { return "<div class=\"kpi\"><div class=\"v num\">".concat(k[0], "</div><div class=\"l\">").concat(k[1], "</div></div>"); }).join(""), "</div>");
                         lst = "<div class=\"card\"><h3>Prochaines s\u00E9ances</h3><div class=\"sub\">Les cinq plus proches.</div>".concat(tb.prochaines.length ? tb.prochaines.map(sLine).join("") : empty("cal", "Rien de prévu", "Réserve un créneau, semaine ou week-end."), "</div>");
                         nt = "<div class=\"card\"><h3>\u00C0 faire</h3><div class=\"sub\">Ce qui attend ton attention.</div>".concat(tb.notifications.length ? tb.notifications.map(function (n) { return "<div class=\"li\"><span style=\"color:var(--gold2)\">".concat(ic("bell"), "</span><span class=\"sm\">").concat(esc(n), "</span></div>"); }).join("") : empty("check", "Tout est à jour"), "</div>");
-                        tiles = "<div class=\"grid g4 mt16\">".concat([["matching", "bolt", "Tutorants suggérés", "Les tutorants qui correspondent à ta matière."], ["sos", "sos", "SOS", "Aucun créneau ne convient ? Demande de l’aide."], ["groupes", "users", "Groupes", "Réviser à plusieurs, 3 à 6 étudiants."], ["ressources", "book", "Ressources", "Fiches et exercices validés."]].map(function (x) { return "<button class=\"card\" style=\"text-align:left;transition:border-color .15s\" onmouseover=\"this.style.borderColor='var(--gold)'\" onmouseout=\"this.style.borderColor=''\" data-act=\"hub\" data-v=\"".concat(x[0], "\"><span style=\"color:var(--gold2)\">").concat(ic(x[1]), "</span><h4 class=\"mt8\">").concat(x[2], "</h4><div class=\"sm mu\">").concat(x[3], "</div></button>"); }).join(""), "</div>");
+                        tiles = "<div class=\"card short\">".concat([["matching", "Tutorants suggérés", "Les tutorants qui correspondent à ta matière."], ["sos", "SOS", "Aucun créneau ne convient ? Demande de l’aide."], ["groupes", "Groupes", "Réviser à plusieurs, 3 à 6 étudiants."], ["ressources", "Ressources", "Fiches et exercices validés."]].map(function (x) { return "<button data-act=\"hub\" data-v=\"".concat(x[0], "\"><b>").concat(x[1], "</b><span>").concat(x[2], "</span></button>"); }).join(""), "</div>");
                         tm = "<div class=\"card mt16\"><div class=\"row\"><div class=\"sp\"><h3>Ils en parlent</h3><div class=\"sub\">T\u00E9moignages d\u2019\u00E9tudiants du BUT Mesures physiques.</div></div><button class=\"btn ghost sm\" data-act=\"tmnew\">\u00C9crire un t\u00E9moignage</button></div>".concat(pub && pub.tm.length ? "<div class=\"grid g3\">".concat(pub.tm.slice(0, 3).map(function (m) { return "<figure style=\"margin:0;border-left:3px solid var(--gold);padding:2px 0 2px 14px\"><div>".concat(stars(m.note), "</div><blockquote style=\"margin:6px 0;font-family:var(--serif);font-size:15.5px;line-height:1.45\">\u00AB ").concat(esc(m.texte), " \u00BB</blockquote><figcaption class=\"xs mu\">").concat(esc(m.nom), " \u00B7 ").concat(esc(m.role), ", ").concat(esc(m.annee), "</figcaption></figure>"); }).join(""), "</div>") : empty("heart", "Pas encore de témoignage", "Sois le premier à partager ton expérience."), "</div>");
                         ev2 = tb.aEvaluer && tb.aEvaluer.length ? "<div class=\"card rate mt16\"><h3>Comment s\u2019est pass\u00E9e ta s\u00E9ance ?</h3><div class=\"sub\">Un \u00E9moji suffit. Ton retour aide l\u2019autre participant et am\u00E9liore le service.</div>".concat(tb.aEvaluer.map(function (x) { return "<div class=\"mt16\"><div class=\"sm b mb8\">".concat(esc(x.matiere), " \u00B7 ").concat(esc(dlong(x.jour)), " \u00B7 avec ").concat(esc(x.avec), "</div><div class=\"emo\">").concat([1, 2, 3, 4, 5].map(function (n) { return "<button data-act=\"avisq\" data-id=\"".concat(esc(x.id), "\" data-n=\"").concat(n, "\" aria-label=\"").concat(EMJL[n - 1], "\"><b>").concat(EMJ[n - 1], "</b><small>").concat(EMJL[n - 1], "</small></button>"); }).join(""), "</div></div>"); }).join(""), "</div>") : "";
                         cmp = (tb.campagnes || []).map(cpCard).join("");
