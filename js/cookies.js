@@ -1,0 +1,17 @@
+/* Choix sur les cookies et le stockage. Le choix est gardé sur l'appareil (clé mt_cookies : all ou none).
+   Seule chose facultative : les polices d'affichage de Google Fonts. */
+(function(){
+var K="mt_cookies",FONT="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap";
+function get(){try{return localStorage.getItem(K)}catch(e){return null}}
+function put(v){try{localStorage.setItem(K,v)}catch(e){}}
+function fonts(){if(document.getElementById("mt-fonts"))return;var l=document.createElement("link");l.id="mt-fonts";l.rel="stylesheet";l.href=FONT;document.head.appendChild(l)}
+function shut(){var b=document.getElementById("mt-cb");if(b&&b.parentNode)b.parentNode.removeChild(b)}
+function choose(v){put(v);if(v==="all")fonts();shut()}
+function css(){if(document.getElementById("mt-cbcss"))return;var s=document.createElement("style");s.id="mt-cbcss";s.textContent="#mt-cb{position:fixed;left:16px;right:16px;bottom:16px;z-index:150;max-width:1040px;margin:0 auto;background:#fff;color:#1E2F42;border:1px solid #C9D6E6;border-radius:8px;padding:20px 22px;display:flex;gap:20px 28px;align-items:center;justify-content:space-between;flex-wrap:wrap;font:400 14.5px/1.55 Manrope,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}#mt-cb b{display:block;font-weight:700;font-size:15.5px;margin-bottom:3px;color:#163A5F}#mt-cb p{margin:0;max-width:56em;color:#3F5873}#mt-cb a{color:#1F4B7A;text-underline-offset:3px}#mt-cb .mt-bt{display:flex;gap:10px;flex:none}#mt-cb button{font:600 14.5px Manrope,system-ui,sans-serif;min-width:132px;padding:11px 18px;border-radius:6px;border:1.5px solid #1F4B7A;cursor:pointer;background:#fff;color:#1F4B7A}#mt-cb button.mt-ok{background:#1F4B7A;color:#fff}#mt-cb button:hover{background:#E7EEF7}#mt-cb button.mt-ok:hover{background:#163A5F}#mt-cb button:focus-visible{outline:3px solid #8FB4DA;outline-offset:2px}@media(max-width:640px){#mt-cb{left:8px;right:8px;bottom:8px;padding:16px}#mt-cb .mt-bt{width:100%}#mt-cb button{flex:1;min-width:0}}";document.head.appendChild(s)}
+function show(){shut();css();var b=document.createElement("div");b.id="mt-cb";b.setAttribute("role","dialog");b.setAttribute("aria-label","Choix sur les cookies");
+b.innerHTML='<div><b>Cookies et stockage</b><p>MyTutor n’utilise ni cookie publicitaire ni outil de mesure d’audience. Ton appareil garde seulement ce qui fait marcher le site (ta session, tes préférences). Les polices d’affichage viennent de Google Fonts : si tu acceptes, Google reçoit ton adresse IP pour les envoyer. <a href="/confidentialite.html" target="_blank" rel="noopener">En savoir plus</a></p></div><div class="mt-bt"><button type="button" data-c="none">Tout refuser</button><button type="button" class="mt-ok" data-c="all">Tout accepter</button></div>';
+b.addEventListener("click",function(e){var t=e.target;while(t&&t!==b&&!(t.getAttribute&&t.getAttribute("data-c")))t=t.parentNode;if(t&&t!==b)choose(t.getAttribute("data-c"))});
+document.body.appendChild(b)}
+document.addEventListener("click",function(e){var t=e.target;while(t&&t!==document){if(t.getAttribute&&t.hasAttribute("data-cookies")){e.preventDefault();show();return}t=t.parentNode}});
+var c=get();if(c==="all")fonts();else if(c===null){if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){setTimeout(show,500)});else setTimeout(show,500)}
+})();

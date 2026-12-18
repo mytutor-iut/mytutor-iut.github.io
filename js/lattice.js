@@ -36,7 +36,7 @@ window.mountLattice=function(root,o){
   for(var n=0;n<T.length;n++){var k=T[n],a=Math.min(1,Math.max(0,(st.intro-k.dl)/(1-Math.min(k.dl,.8)+.0001)*1.0));
    a=Math.min(1,Math.max(0,(st.intro*1.5-k.dl)/.55));a=1-Math.pow(1-a,3);if(a<=0)continue;
    var cx=k.x,cy=k.y,g=.9,col=k.c;
-   if(k.t&&!reduce){cy+=Math.sin(t*.7+k.r*6.28)*.9}
+   if(k.t&&!reduce){cy+=Math.sin(t*.7+(k.x*.8-k.y*.6)/(w*40)*6.28)*.9}
    if(k.t){cy+=(1-a)*(H*.35+k.r*H*.2)+sc*H*.18*(.4+k.r*.6)}else{cy+=sc*H*.08}
    var ph=((k.x*.8-k.y*.6)/(w*120)-t*.07);ph-=Math.floor(ph);
    if(ph<.04&&!reduce){col=k.t===0?C.bgP:k.t===1?C.boardP:k.t===2?C.baseP:'#fff'}

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta name="robots" content="noindex,nofollow"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><script src="/app/config.js"></script><script>(function(){try{var a=new URLSearchParams(location.search).get("acces");if(a)window.ACCES=String(a).slice(0,80);var p=new URLSearchParams(location.search).get("p");if(p&&/^S-[A-Za-z0-9]{10}$/.test(p))window.POINT=p}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#1F4B7A"><title>MyTutor – tutorat entre étudiants</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;700&amp;family=Playwrite+FR+Trad:wght@100..400&amp;family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;700&amp;family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;display=swap" rel="stylesheet"></noscript>
+<html lang="fr"><head><meta name="robots" content="noindex,nofollow"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><script src="/app/config.js"></script><script>(function(){try{var a=new URLSearchParams(location.search).get("acces");if(a)window.ACCES=String(a).slice(0,80);var p=new URLSearchParams(location.search).get("p");if(p&&/^S-[A-Za-z0-9]{10}$/.test(p))window.POINT=p}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#1F4B7A"><title>MyTutor – tutorat entre étudiants</title>
 <style>:root{--navy:#1F4B7A;--navy2:#163A5F;--navy3:#2F6296;--gold:#8FB4DA;--gold2:#5F8DBF;--paper:#EEF3F9;--card:#fff;--ink:#1E2F42;--mu:#5F6F82;--line:#D5DEEA;--ok:#2F6FA8;--okbg:#E6EFF9;--bad:#B3422F;--badbg:#FBEAE6;--warn:#9A6B12;--warnbg:#FBF1DC;--info:#2F6FA8;--infobg:#E3EEF9;--r:14px;--serif:"Cormorant Garamond","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
@@ -688,7 +688,7 @@ var SAL = function () { return !!(S.cfg && S.cfg.salles); };
 var G = { step: "code", role: "tutoré", prenom: "", nom: "", annee: "BUT 1", email: "", sig: "", ticket: "", num: "", ident: "", msg: "", suivi: null, recu: "", parMail: true, ok: false };
 function charteHTML(role) {
     var tut = role == "tutorant";
-    return "<h3>Charte d\u2019engagement MyTutor</h3><p class=\"xs mu\" style=\"margin:0 0 6px\">Projet \u00E9tudiant ind\u00E9pendant, non officiel \u00B7 pour les \u00E9tudiants du BUT Mesures physiques \u00B7 version ".concat(esc(S.cfg.charte), "</p>\n<h4>Objet</h4><p>MyTutor organise le tutorat entre \u00E9tudiants du BUT Mesures physiques : des \u00E9tudiants de BUT 2 et BUT 3 (tutorants) accompagnent des \u00E9tudiants de BUT 1 \u00E0 BUT 3 (tutor\u00E9s) qui souhaitent de l\u2019aide. Les s\u00E9ances peuvent avoir lieu en semaine comme le week-end.</p>\n<h4>Engagements communs</h4><ul><li>Je respecte mon interlocuteur : politesse, bienveillance, aucune moquerie, discrimination ni harc\u00E8lement.</li><li>Je suis ponctuel. Si je ne peux pas venir, j\u2019annule la s\u00E9ance sur MyTutor le plus t\u00F4t possible.</li><li>Je garde mon MP ID et ma phrase secr\u00E8te pour moi, et je ne pr\u00EAte pas mon compte.</li><li>Je donne des informations exactes sur mon identit\u00E9.</li><li>Le tutorat est gratuit et b\u00E9n\u00E9vole : je ne demande ni n\u2019accepte de contrepartie.</li></ul>\n").concat(tut ? "<h4>Engagements du tutorant</h4><ul><li>J\u2019aide \u00E0 comprendre et \u00E0 s\u2019entra\u00EEner ; je ne fais pas le travail \u00E0 la place du tutor\u00E9.</li><li>Je n\u2019aide pas pour une \u00E9valuation en cours (DS, TP not\u00E9, examen) et je ne transmets ni sujets ni corrig\u00E9s d\u2019\u00E9valuations.</li><li>Je ne propose que des mati\u00E8res que je ma\u00EEtrise.</li><li>J\u2019accepte que mes statistiques de tutorat (nombre de s\u00E9ances, avis agr\u00E9g\u00E9s) soient visibles des autres \u00E9tudiants ; je peux le d\u00E9sactiver \u00E0 tout moment dans mon profil.</li></ul>" : "<h4>Engagements du tutor\u00E9</h4><ul><li>Je viens pr\u00E9par\u00E9, avec mes questions et mon travail.</li><li>Je r\u00E9serve les cr\u00E9neaux dont j\u2019ai r\u00E9ellement besoin et j\u2019annule si je ne peux pas venir.</li><li>Je reste responsable de mon travail et de mes r\u00E9sultats.</li></ul>", "\n<h4>Avis apr\u00E8s s\u00E9ance</h4><p>Apr\u00E8s une s\u00E9ance, chaque participant peut laisser un avis, une seule fois. L\u2019avis ne concerne que la s\u00E9ance, jamais la personne. Les commentaires sont relus par l\u2019\u00E9quipe MyTutor avant publication. Une moyenne n\u2019est affich\u00E9e qu\u2019\u00E0 partir de 5 avis.</p>\n<h4>Donn\u00E9es personnelles</h4><p>Mon nom, mon ann\u00E9e, mon adresse mail universitaire, mon contact (facultatif) et ma signature servent uniquement \u00E0 organiser le tutorat. Ils sont visibles des responsables de MyTutor et, pour une s\u00E9ance r\u00E9serv\u00E9e, de l\u2019autre participant (nom et contact). Les codes de v\u00E9rification sont conserv\u00E9s 30 jours au plus. Je peux consulter, corriger ou faire supprimer mes donn\u00E9es en m\u2019adressant au responsable de MyTutor, ou supprimer mon compte moi-m\u00EAme depuis \u00AB Mon compte \u00BB.</p>\n<h4>Respect de la charte</h4><p>En cas de manquement, le responsable peut suspendre mon compte.</p>");
+    return "<h3>Charte d\u2019engagement MyTutor</h3><p class=\"xs mu\" style=\"margin:0 0 6px\">Projet tutor\u00E9 du d\u00E9partement Mesures physiques, IUT de Ch\u00E2tellerault \u00B7 pour les \u00E9tudiants du BUT Mesures physiques \u00B7 version ".concat(esc(S.cfg.charte), "</p>\n<h4>Objet</h4><p>MyTutor organise le tutorat entre \u00E9tudiants du BUT Mesures physiques : des \u00E9tudiants de BUT 2 et BUT 3 (tutorants) accompagnent des \u00E9tudiants de BUT 1 \u00E0 BUT 3 (tutor\u00E9s) qui souhaitent de l\u2019aide. Les s\u00E9ances peuvent avoir lieu en semaine comme le week-end.</p>\n<h4>Engagements communs</h4><ul><li>Je respecte mon interlocuteur : politesse, bienveillance, aucune moquerie, discrimination ni harc\u00E8lement.</li><li>Je suis ponctuel. Si je ne peux pas venir, j\u2019annule la s\u00E9ance sur MyTutor le plus t\u00F4t possible.</li><li>Je garde mon MP ID et ma phrase secr\u00E8te pour moi, et je ne pr\u00EAte pas mon compte.</li><li>Je donne des informations exactes sur mon identit\u00E9.</li><li>Le tutorat est gratuit et b\u00E9n\u00E9vole : je ne demande ni n\u2019accepte de contrepartie.</li></ul>\n").concat(tut ? "<h4>Engagements du tutorant</h4><ul><li>J\u2019aide \u00E0 comprendre et \u00E0 s\u2019entra\u00EEner ; je ne fais pas le travail \u00E0 la place du tutor\u00E9.</li><li>Je n\u2019aide pas pour une \u00E9valuation en cours (DS, TP not\u00E9, examen) et je ne transmets ni sujets ni corrig\u00E9s d\u2019\u00E9valuations.</li><li>Je ne propose que des mati\u00E8res que je ma\u00EEtrise.</li><li>J\u2019accepte que mes statistiques de tutorat (nombre de s\u00E9ances, avis agr\u00E9g\u00E9s) soient visibles des autres \u00E9tudiants ; je peux le d\u00E9sactiver \u00E0 tout moment dans mon profil.</li></ul>" : "<h4>Engagements du tutor\u00E9</h4><ul><li>Je viens pr\u00E9par\u00E9, avec mes questions et mon travail.</li><li>Je r\u00E9serve les cr\u00E9neaux dont j\u2019ai r\u00E9ellement besoin et j\u2019annule si je ne peux pas venir.</li><li>Je reste responsable de mon travail et de mes r\u00E9sultats.</li></ul>", "\n<h4>Avis apr\u00E8s s\u00E9ance</h4><p>Apr\u00E8s une s\u00E9ance, chaque participant peut laisser un avis, une seule fois. L\u2019avis ne concerne que la s\u00E9ance, jamais la personne. Les commentaires sont relus par l\u2019\u00E9quipe MyTutor avant publication. Une moyenne n\u2019est affich\u00E9e qu\u2019\u00E0 partir de 5 avis.</p>\n<h4>Donn\u00E9es personnelles</h4><p>Mon nom, mon ann\u00E9e, mon adresse mail universitaire, mon contact (facultatif) et ma signature servent uniquement \u00E0 organiser le tutorat. Ils sont visibles des responsables de MyTutor et, pour une s\u00E9ance r\u00E9serv\u00E9e, de l\u2019autre participant (nom et contact). Les codes de v\u00E9rification sont conserv\u00E9s 30 jours au plus. Je peux consulter, corriger ou faire supprimer mes donn\u00E9es en m\u2019adressant au responsable de MyTutor, ou supprimer mon compte moi-m\u00EAme depuis \u00AB Mon compte \u00BB.</p>\n<h4>Respect de la charte</h4><p>En cas de manquement, le responsable peut suspendre mon compte.</p>");
 }
 function save(k, val) { try {
     sessionStorage.setItem(k, val);
@@ -721,7 +721,7 @@ function gate(step) {
     G.step = step;
     var r = $("#root");
     if (step === "code") {
-        r.innerHTML = "<main class=\"cg still\"><i class=\"wv w1\"></i><i class=\"wv w2\"></i><form class=\"box\" id=\"fcode\" autocomplete=\"off\">".concat(mkLogo(), "<div class=\"gin\"><input id=\"dept\" type=\"password\" placeholder=\"Code d\u2019acc\u00E8s\" aria-label=\"Code d\u2019acc\u00E8s\" autocomplete=\"off\" required><button class=\"go\" data-act=\"code\" type=\"submit\" aria-label=\"Entrer\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\">").concat(ICO.arrow, "</svg></button></div><div id=\"cerr\"></div><p class=\"cg-f\">Projet \u00E9tudiant ind\u00E9pendant \u00B7 BUT Mesures physiques</p></form></main>");
+        r.innerHTML = "<main class=\"cg still\"><i class=\"wv w1\"></i><i class=\"wv w2\"></i><form class=\"box\" id=\"fcode\" autocomplete=\"off\">".concat(mkLogo(), "<div class=\"gin\"><input id=\"dept\" type=\"password\" placeholder=\"Code d\u2019acc\u00E8s\" aria-label=\"Code d\u2019acc\u00E8s\" autocomplete=\"off\" required><button class=\"go\" data-act=\"code\" type=\"submit\" aria-label=\"Entrer\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\">").concat(ICO.arrow, "</svg></button></div><div id=\"cerr\"></div><p class=\"cg-f\">Projet tutor\u00E9 \u00B7 d\u00E9partement Mesures physiques, IUT de Ch\u00E2tellerault \u00B7 <a href=\"#cookies\" data-cookies>Cookies</a></p></form></main>");
         $("#fcode").addEventListener("submit", function (e) { e.preventDefault(); H.code($("#fcode button")); });
         setTimeout(function () { return $("#dept") && $("#dept").focus(); }, 30);
         return;
@@ -4426,6 +4426,57 @@ H.merdec = function (b) { return run(b, function () { return __awaiter(void 0, v
             return [2];
     }
 }); }); }); };
+(function () {
+    var K = "mt_cookies", FONT = "https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap";
+    function get() { try {
+        return localStorage.getItem(K);
+    }
+    catch (e) {
+        return null;
+    } }
+    function put(v) { try {
+        localStorage.setItem(K, v);
+    }
+    catch (e) { } }
+    function fonts() { if (document.getElementById("mt-fonts"))
+        return; var l = document.createElement("link"); l.id = "mt-fonts"; l.rel = "stylesheet"; l.href = FONT; document.head.appendChild(l); }
+    function shut() { var b = document.getElementById("mt-cb"); if (b && b.parentNode)
+        b.parentNode.removeChild(b); }
+    function choose(v) { put(v); if (v === "all")
+        fonts(); shut(); }
+    function css() { if (document.getElementById("mt-cbcss"))
+        return; var s = document.createElement("style"); s.id = "mt-cbcss"; s.textContent = "#mt-cb{position:fixed;left:16px;right:16px;bottom:16px;z-index:150;max-width:1040px;margin:0 auto;background:#fff;color:#1E2F42;border:1px solid #C9D6E6;border-radius:8px;padding:20px 22px;display:flex;gap:20px 28px;align-items:center;justify-content:space-between;flex-wrap:wrap;font:400 14.5px/1.55 Manrope,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}#mt-cb b{display:block;font-weight:700;font-size:15.5px;margin-bottom:3px;color:#163A5F}#mt-cb p{margin:0;max-width:56em;color:#3F5873}#mt-cb a{color:#1F4B7A;text-underline-offset:3px}#mt-cb .mt-bt{display:flex;gap:10px;flex:none}#mt-cb button{font:600 14.5px Manrope,system-ui,sans-serif;min-width:132px;padding:11px 18px;border-radius:6px;border:1.5px solid #1F4B7A;cursor:pointer;background:#fff;color:#1F4B7A}#mt-cb button.mt-ok{background:#1F4B7A;color:#fff}#mt-cb button:hover{background:#E7EEF7}#mt-cb button.mt-ok:hover{background:#163A5F}#mt-cb button:focus-visible{outline:3px solid #8FB4DA;outline-offset:2px}@media(max-width:640px){#mt-cb{left:8px;right:8px;bottom:8px;padding:16px}#mt-cb .mt-bt{width:100%}#mt-cb button{flex:1;min-width:0}}"; document.head.appendChild(s); }
+    function show() {
+        shut();
+        css();
+        var b = document.createElement("div");
+        b.id = "mt-cb";
+        b.setAttribute("role", "dialog");
+        b.setAttribute("aria-label", "Choix sur les cookies");
+        b.innerHTML = '<div><b>Cookies et stockage</b><p>MyTutor n’utilise ni cookie publicitaire ni outil de mesure d’audience. Ton appareil garde seulement ce qui fait marcher le site (ta session, tes préférences). Les polices d’affichage viennent de Google Fonts : si tu acceptes, Google reçoit ton adresse IP pour les envoyer. <a href="/confidentialite.html" target="_blank" rel="noopener">En savoir plus</a></p></div><div class="mt-bt"><button type="button" data-c="none">Tout refuser</button><button type="button" class="mt-ok" data-c="all">Tout accepter</button></div>';
+        b.addEventListener("click", function (e) { var t = e.target; while (t && t !== b && !(t.getAttribute && t.getAttribute("data-c")))
+            t = t.parentNode; if (t && t !== b)
+            choose(t.getAttribute("data-c")); });
+        document.body.appendChild(b);
+    }
+    document.addEventListener("click", function (e) { var t = e.target; while (t && t !== document) {
+        if (t.getAttribute && t.hasAttribute("data-cookies")) {
+            e.preventDefault();
+            show();
+            return;
+        }
+        t = t.parentNode;
+    } });
+    var c = get();
+    if (c === "all")
+        fonts();
+    else if (c === null) {
+        if (document.readyState === "loading")
+            document.addEventListener("DOMContentLoaded", function () { setTimeout(show, 500); });
+        else
+            setTimeout(show, 500);
+    }
+})();
 function boot() {
     return __awaiter(this, void 0, void 0, function () {
         var pu, tk, dp, r;
