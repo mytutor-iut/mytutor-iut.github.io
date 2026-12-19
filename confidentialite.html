@@ -11,7 +11,7 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;g
 .brand{font:700 24px Georgia,serif;color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:10px}.brand b{color:var(--gold)}
 .tn{display:flex;align-items:center;gap:22px;font-size:15.5px}.tn a{color:#DCE8F5;text-decoration:none}.tn a:hover{color:#fff;text-decoration:underline}
 .btn{display:inline-block;background:var(--navy);color:#fff;padding:10px 20px;border-radius:6px;font-weight:600;font-size:16px;text-decoration:none;border:0}.btn:hover{background:var(--navy2);color:#fff}
-.tn .btn{background:#fff;color:var(--navy);padding:8px 16px}.tn .btn:hover{background:var(--soft);color:var(--navy2);text-decoration:none}
+.tn .btn{background:transparent;color:#fff;padding:7px 16px;font-weight:700;border:1.5px solid #fff;border-radius:6px}.tn .btn:hover{background:#fff;color:var(--navy);text-decoration:none}
 .intro{padding:60px 22px 34px}.intro .in{max-width:720px}
 .kicker{margin:0 0 14px;font-size:14.5px;color:var(--mut);letter-spacing:.02em}
 .intro h1{font-size:clamp(32px,5.2vw,50px);line-height:1.14;margin-bottom:20px}
@@ -78,7 +78,6 @@ h1,h2,h3,summary,dl.ft dt,ol.st b,.toc b{font-family:var(--sans);letter-spacing:
 @media(max-width:900px){.hero-in{grid-template-columns:1fr;gap:34px;padding-top:44px;padding-bottom:64px}.shot-m{right:8px;bottom:-40px;width:24%}.steps{grid-template-columns:1fr;gap:38px}.steps .shot{aspect-ratio:auto;max-width:560px}.band{padding:56px 0}.band dl.ft{grid-template-columns:1fr}.band dl.ft div:nth-last-child(2){border-bottom:0}}
 @media(max-width:560px){.hero-v .shot-d{display:none}.hero-v .shot-m{position:static;width:min(260px,70%);margin:0 auto;display:block}.hero-v .cap{text-align:center}.hero-in{padding-bottom:48px}}
 
-html.anim .rj h1,html.anim .rj .ch,html.anim .hero h1,html.anim .hero .lead,html.anim .hero .go,html.anim .hero .fine,html.anim .hero-v{visibility:hidden}
 .prog{position:fixed;left:0;top:0;height:3px;width:100%;background:#8FB3DD;transform:scaleX(0);transform-origin:0 50%;z-index:60}
 header.top{position:sticky;top:0;z-index:50}
 .w{display:inline-block}
@@ -168,7 +167,6 @@ html.pre #pre{display:grid;place-items:center;position:fixed;inset:0;background:
 html.pre body{overflow:hidden}
 .pm{width:74px;height:74px;fill:none;stroke:#1F4B7A;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:860px){.l3{display:none}.b3{margin-left:auto}.t3{max-width:none;right:clamp(20px,3vw,44px);bottom:84px;display:flex;flex-direction:column-reverse}.t3 h1{font-size:clamp(44px,13.5vw,84px);margin-bottom:20px}.p3{margin:0;font-size:14.5px}.pz{right:auto;left:clamp(20px,3vw,44px);bottom:8px}.dn{bottom:26px}}
-html.anim .hero3 h1,html.anim .hero3 .p3{visibility:hidden}
 @media(prefers-reduced-motion:reduce){.pz{display:none}#pre{display:none!important}}
 </style></head><body>
 <header class="top"><div class="wrap"><a class="brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true" width="26" height="26" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4L2 9l10 5 10-5z"/><path d="M6 11.6V16c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.4"/><path d="M22 9v6"/></svg><span>My<b>Tutor</b></span></a><nav class="tn"><a href="/#fonctionnement">Comment ça marche</a><a href="/rejoindre/">Rejoindre</a><a href="/#questions">Questions</a><a class="btn" href="/app/">Ouvrir MyTutor</a></nav></div></header>
