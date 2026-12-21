@@ -389,7 +389,7 @@ button:hover,.btn:hover,.card:hover{transform:none}
 @media(max-width:900px){.kpis{grid-template-columns:1fr 1fr}.kpis .kpi:nth-child(odd){border-left:0}.kpis .kpi:nth-child(n+3){border-top:1px solid var(--line)}.short button{grid-template-columns:1fr}.top h2{font-size:18px;white-space:nowrap}}
 @media(max-width:480px){#gs{display:none}}
 .noel{position:absolute;right:30px;top:50%;transform:translateY(-50%);width:250px;padding:18px 20px;border:1px solid rgba(255,255,255,.28);border-radius:12px;background:rgba(255,255,255,.08);color:#fff}
-.noel-i{color:var(--gold);display:block;margin-bottom:8px}.noel-t{font:700 20px Georgia,"Times New Roman",serif;margin-bottom:4px}.noel p{margin:0;font-size:14px;line-height:1.5;color:#C9D8EA}
+.noel-i{color:var(--gold);display:block;margin-bottom:8px}.noel-t{font:700 20px Georgia,"Times New Roman",serif;margin-bottom:4px}.noel p{margin:0;font-size:14px;line-height:1.5;color:#C9D8EA;overflow-wrap:anywhere}
 @media(max-width:900px){.noel{position:static;transform:none;width:auto;margin-top:20px}}
 </style></head><body><div id="root"><div id="chg" style="font:16px/1.5 Georgia,serif;color:#2E4A3C;text-align:center;padding:60px 20px">MyTutor<br><span style="font:13px sans-serif;color:#66746B">Chargement…</span></div></div><noscript>MyTutor demande JavaScript.</noscript><script>(function(){function show(m){var r=document.getElementById("root");if(!r)return;var d=document.getElementById("chg")||r.appendChild(document.createElement("div"));d.id="chg";d.style.cssText="font:14px/1.5 sans-serif;color:#B3422F;padding:30px 20px;max-width:640px;margin:auto";d.textContent="MyTutor n'a pas pu démarrer : "+m+" (Recharge la page avec Ctrl+Maj+R ou Cmd+Maj+R. Si le message revient, envoie-le au développeur.)"}
 window.addEventListener("error",function(e){if(document.getElementById("chg"))show((e.message||"erreur")+(e.lineno?" ligne "+e.lineno:""))});
@@ -2882,6 +2882,7 @@ VA.connect = VC;
 VA.courrier = VCC;
 var AN = { list: [], t: 0, q: [] };
 var anKey = function (id) { return "mt_tk_" + id; };
+var AF = "[affiche] ", isAf = function (a) { return String(a.titre).indexOf(AF) === 0; }, anTitre = function (a) { return isAf(a) ? String(a.titre).slice(AF.length) : a.titre; };
 var anHid = function (id) { try {
     return localStorage.getItem(anKey(id)) === "1";
 }
@@ -2892,7 +2893,7 @@ function anTicker() {
     var el = $("#tick");
     if (!el)
         return;
-    var L = AN.list.filter(function (a) { return !anHid(a.id); });
+    var L = AN.list.filter(function (a) { return !anHid(a.id) && !isAf(a); });
     if (!L.length) {
         el.className = "tick hide";
         el.innerHTML = "";
@@ -2906,7 +2907,7 @@ function anAffiche() {
     var el = $("#aff");
     if (!el)
         return;
-    var a = AN.list[0];
+    var a = AN.list.find(isAf);
     if (!a) {
         el.hidden = true;
         el.innerHTML = "";
@@ -2914,8 +2915,8 @@ function anAffiche() {
     }
     el.hidden = false;
     el.dataset.id = a.id;
-    el.setAttribute("aria-label", "Annonce de MyTutor");
-    el.innerHTML = "<svg class=\"noel-i\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M12 3a6 6 0 0 0-6 6c0 5-2 6-2 7h16c0-1-2-2-2-7a6 6 0 0 0-6-6zM10 19a2 2 0 0 0 4 0\"/></svg><div class=\"noel-t\">".concat(esc(a.titre), "</div><p>").concat(esc(a.texte).replace(/\n/g, "<br>"), "</p>");
+    el.setAttribute("aria-label", "Affiche de MyTutor");
+    el.innerHTML = "<svg class=\"noel-i\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z\"/></svg><div class=\"noel-t\">".concat(esc(anTitre(a)), "</div><p>").concat(esc(a.texte), "</p>");
 }
 function anBig(a) {
     if (document.querySelector(".annbig"))
@@ -2930,7 +2931,7 @@ function anBig(a) {
     var b = d.querySelector("button");
     b && b.focus();
 }
-function anNext() { var a = AN.list.find(function (x) { return x.importante && !x.lu && !AN.seen[x.id]; }); if (a) {
+function anNext() { var a = AN.list.find(function (x) { return x.importante && !isAf(x) && !x.lu && !AN.seen[x.id]; }); if (a) {
     AN.seen[a.id] = 1;
     anBig(a);
 } }
@@ -2973,7 +2974,7 @@ H.anok = function (b) { var id = b.dataset.id, a = AN.list.find(function (x) { r
 } }); };
 VA.annonces = function (rv) {
     return __awaiter(this, void 0, void 0, function () {
-        var r, f, L;
+        var r, fa, f, L;
         return __generator(this, function (_a) {
             switch (_a.label) {
                 case 0: return [4, sa("listerAnnonces", S.tk)];
@@ -2981,9 +2982,10 @@ VA.annonces = function (rv) {
                     r = _a.sent();
                     if (!r.ok)
                         return [2, pg(errBox(r.error), rv)];
-                    f = "<div class=\"card\"><h3>Nouvelle annonce</h3><div class=\"sub\">Elle d\u00E9file en haut de l\u2019\u00E9cran des \u00E9tudiants tant qu\u2019elle est active.</div>\n<div class=\"fld\"><label class=\"f\" for=\"anT\">Titre</label><input id=\"anT\" maxlength=\"80\" placeholder=\"Ex. : Tutorat ferm\u00E9 vendredi\"></div>\n<div class=\"fld\"><label class=\"f\" for=\"anX\">Message</label><textarea id=\"anX\" maxlength=\"1000\" rows=\"4\" placeholder=\"Le texte complet, 1 000 caract\u00E8res au plus.\"></textarea></div>\n<div class=\"grid g2\"><div class=\"fld\"><label class=\"f\" for=\"anC\">Pour qui ?</label><select id=\"anC\"><option value=\"tous\">Tous les comptes</option><option value=\"tutor\u00E9s\">Les tutor\u00E9s</option><option value=\"tutorants\">Les tutorants</option></select></div>\n<div class=\"fld\"><label class=\"f\" for=\"anJ\">Visible pendant</label><select id=\"anJ\">".concat([[1, "1 jour"], [3, "3 jours"], [7, "7 jours"], [14, "14 jours"], [30, "30 jours"]].map(function (x) { return "<option value=\"".concat(x[0], "\"").concat(x[0] == 7 ? " selected" : "", ">").concat(x[1], "</option>"); }).join(""), "</select></div></div>\n<label class=\"chk\"><input type=\"checkbox\" id=\"anI\"><span><b>Annonce tr\u00E8s importante</b><small>S\u2019affiche en grand \u00E9cran, une seule fois par personne, jusqu\u2019\u00E0 \u00AB J\u2019ai compris \u00BB.</small></span></label>\n<label class=\"chk\"><input type=\"checkbox\" id=\"anM\"><span><b>Envoyer aussi dans le Courrier</b><small>Chaque compte la re\u00E7oit dans sa bo\u00EEte, en lecture seule. Aucun e-mail n\u2019est envoy\u00E9.</small></span></label>\n<div class=\"row g8 mt16\"><button class=\"btn sp\" data-act=\"anpub\">Publier l\u2019annonce</button></div></div>");
-                    L = "<div class=\"card mt16\"><h3>Annonces publi\u00E9es</h3><div class=\"sub\">Les 40 derni\u00E8res.</div>".concat(r.list.length ? r.list.map(function (a) { return "<div class=\"li\" style=\"align-items:flex-start\"><div class=\"sp\"><div class=\"row w g8\"><b>".concat(esc(a.titre), "</b>").concat(a.importante ? "<span class=\"pill gold\">Tr\u00E8s importante</span>" : "").concat(a.courrier ? "<span class=\"pill\">Courrier</span>" : "", "<span class=\"pill ").concat(a.active ? "ok" : "", "\">").concat(a.active ? "Active jusqu’au " + esc(a.fin) : "Terminée", "</span></div><div class=\"sm mu mt8\" style=\"white-space:pre-line\">").concat(esc(a.texte), "</div><div class=\"xs mu mt8\">Pour ").concat(esc(a.cible == "tous" ? "tous les comptes" : a.cible), " \u00B7 lue par ").concat(a.lus, " sur ").concat(a.cibles, " (grand \u00E9cran ou ouverture de la ligne)</div></div>").concat(a.active ? "<button class=\"btn ghost sm\" data-act=\"anret\" data-id=\"".concat(esc(a.id), "\">Retirer</button>") : "", "</div>"); }).join("") : empty("bell", "Aucune annonce", "Publie la première ci-dessus."), "</div>");
-                    pg(head("Annonces", "Communiquer une information à tout le département.") + f + L, rv);
+                    fa = "<div class=\"card\"><h3>Nouvelle affiche</h3><div class=\"sub\">Un petit mot (\u00AB Joyeuses f\u00EAtes ! \u00BB, \u00AB Bon courage pour les examens \u00BB\u2026) affich\u00E9 \u00E0 c\u00F4t\u00E9 de \u00AB Bonjour \u00BB sur l\u2019accueil. Une seule affiche est visible : la derni\u00E8re publi\u00E9e.</div>\n<div class=\"fld\"><label class=\"f\" for=\"afT\">Mot affich\u00E9</label><input id=\"afT\" maxlength=\"24\" placeholder=\"Ex. : Joyeuses f\u00EAtes !\"></div>\n<div class=\"fld\"><label class=\"f\" for=\"afX\">Petite phrase</label><input id=\"afX\" maxlength=\"70\" placeholder=\"Ex. : Rendez-vous en janvier.\"></div>\n<div class=\"grid g2\"><div class=\"fld\"><label class=\"f\" for=\"afC\">Pour qui ?</label><select id=\"afC\"><option value=\"tous\">Tous les comptes</option><option value=\"tutor\u00E9s\">Les tutor\u00E9s</option><option value=\"tutorants\">Les tutorants</option></select></div>\n<div class=\"fld\"><label class=\"f\" for=\"afJ\">Visible pendant</label><select id=\"afJ\">".concat([[1, "1 jour"], [3, "3 jours"], [7, "7 jours"], [14, "14 jours"], [30, "30 jours"]].map(function (x) { return "<option value=\"".concat(x[0], "\"").concat(x[0] == 7 ? " selected" : "", ">").concat(x[1], "</option>"); }).join(""), "</select></div></div>\n<div class=\"row g8 mt16\"><button class=\"btn sp\" data-act=\"afpub\">Publier l\u2019affiche</button></div></div>");
+                    f = "<div class=\"card mt16\"><h3>Nouvelle annonce</h3><div class=\"sub\">Un message plus long : il d\u00E9file en haut de l\u2019\u00E9cran des \u00E9tudiants tant qu\u2019elle est active.</div>\n<div class=\"fld\"><label class=\"f\" for=\"anT\">Titre</label><input id=\"anT\" maxlength=\"80\" placeholder=\"Ex. : Tutorat ferm\u00E9 vendredi\"></div>\n<div class=\"fld\"><label class=\"f\" for=\"anX\">Message</label><textarea id=\"anX\" maxlength=\"1000\" rows=\"4\" placeholder=\"Le texte complet, 1 000 caract\u00E8res au plus.\"></textarea></div>\n<div class=\"grid g2\"><div class=\"fld\"><label class=\"f\" for=\"anC\">Pour qui ?</label><select id=\"anC\"><option value=\"tous\">Tous les comptes</option><option value=\"tutor\u00E9s\">Les tutor\u00E9s</option><option value=\"tutorants\">Les tutorants</option></select></div>\n<div class=\"fld\"><label class=\"f\" for=\"anJ\">Visible pendant</label><select id=\"anJ\">".concat([[1, "1 jour"], [3, "3 jours"], [7, "7 jours"], [14, "14 jours"], [30, "30 jours"]].map(function (x) { return "<option value=\"".concat(x[0], "\"").concat(x[0] == 7 ? " selected" : "", ">").concat(x[1], "</option>"); }).join(""), "</select></div></div>\n<label class=\"chk\"><input type=\"checkbox\" id=\"anI\"><span><b>Annonce tr\u00E8s importante</b><small>S\u2019affiche en grand \u00E9cran, une seule fois par personne, jusqu\u2019\u00E0 \u00AB J\u2019ai compris \u00BB.</small></span></label>\n<label class=\"chk\"><input type=\"checkbox\" id=\"anM\"><span><b>Envoyer aussi dans le Courrier</b><small>Chaque compte la re\u00E7oit dans sa bo\u00EEte, en lecture seule. Aucun e-mail n\u2019est envoy\u00E9.</small></span></label>\n<div class=\"row g8 mt16\"><button class=\"btn sp\" data-act=\"anpub\">Publier l\u2019annonce</button></div></div>");
+                    L = "<div class=\"card mt16\"><h3>Annonces et affiches publi\u00E9es</h3><div class=\"sub\">Les 40 derni\u00E8res.</div>".concat(r.list.length ? r.list.map(function (a) { return "<div class=\"li\" style=\"align-items:flex-start\"><div class=\"sp\"><div class=\"row w g8\"><b>".concat(esc(anTitre(a)), "</b>").concat(isAf(a) ? "<span class=\"pill\">Affiche</span>" : "").concat(a.importante ? "<span class=\"pill gold\">Tr\u00E8s importante</span>" : "").concat(a.courrier ? "<span class=\"pill\">Courrier</span>" : "", "<span class=\"pill ").concat(a.active ? "ok" : "", "\">").concat(a.active ? "Active jusqu’au " + esc(a.fin) : "Terminée", "</span></div><div class=\"sm mu mt8\" style=\"white-space:pre-line\">").concat(esc(a.texte), "</div><div class=\"xs mu mt8\">Pour ").concat(esc(a.cible == "tous" ? "tous les comptes" : a.cible), " \u00B7 lue par ").concat(a.lus, " sur ").concat(a.cibles, " (grand \u00E9cran ou ouverture de la ligne)</div></div>").concat(a.active ? "<button class=\"btn ghost sm\" data-act=\"anret\" data-id=\"".concat(esc(a.id), "\">Retirer</button>") : "", "</div>"); }).join("") : empty("bell", "Aucune annonce", "Publie la première ci-dessus."), "</div>");
+                    pg(head("Annonces", "Communiquer une information à tout le département.") + fa + f + L, rv);
                     return [2];
             }
         });
@@ -2997,6 +2999,24 @@ H.anpub = function (b) { return run(b, function () { return __awaiter(void 0, vo
             if (!r.ok)
                 return [2, toast(r.error, 1)];
             toast("Annonce publiée.");
+            go("annonces");
+            return [2];
+    }
+}); }); }); };
+H.afpub = function (b) { return run(b, function () { return __awaiter(void 0, void 0, void 0, function () { var t, x, r; return __generator(this, function (_a) {
+    switch (_a.label) {
+        case 0:
+            t = v("afT").trim(), x = v("afX").trim();
+            if (!t)
+                return [2, toast("Écris le mot à afficher.", 1)];
+            if (x.length < 5)
+                return [2, toast("Ajoute une petite phrase (5 caractères au moins).", 1)];
+            return [4, sa("publierAnnonce", S.tk, { titre: AF + t, texte: x, cible: v("afC"), jours: +v("afJ"), importante: false, courrier: false })];
+        case 1:
+            r = _a.sent();
+            if (!r.ok)
+                return [2, toast(r.error, 1)];
+            toast("Affiche publiée.");
             go("annonces");
             return [2];
     }
